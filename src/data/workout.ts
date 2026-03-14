@@ -137,7 +137,11 @@ export function getNextUp(idx: number): { label: string; detail: string; reps?: 
   if (next.type === 'complete') return { label: 'NEXT UP', detail: 'End of Session' }
   if (next.type === 'prep') return { label: 'NEXT UP', detail: next.exerciseName }
   const cur = workoutSteps[idx]
-  const sameGroup = cur.type !== 'complete' && next.type !== 'complete' && cur.groupNum === next.groupNum
+  function groupOf(s: WorkoutStep): number {
+    if (s.type === 'complete') return -1
+    return s.groupNum
+  }
+  const sameGroup = groupOf(cur) !== -1 && groupOf(next) !== -1 && groupOf(cur) === groupOf(next)
   return {
     label: sameGroup ? `NEXT UP – Continue ${next.groupLabel}` : `NEXT UP – ${next.groupLabel}`,
     detail: next.exerciseName,

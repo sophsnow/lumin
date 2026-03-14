@@ -446,10 +446,12 @@ export default function WorkoutScreen({ initialStepIdx, onSaveAndExit, onComplet
     )
   }
 
-  const bannerColor = currentStep.type !== 'complete' ? currentStep.groupColor : '#00c4b0'
-  const groupLabel = currentStep.type !== 'complete' ? currentStep.groupLabel : ''
-  const groupNum = currentStep.type !== 'complete' ? currentStep.groupNum : 0
-  const totalGroups = currentStep.type !== 'complete' ? currentStep.totalGroups : 0
+  // currentStep is guaranteed non-complete here (early return above handles complete)
+  const nonCompleteStep = currentStep as PrepStep | ExerciseStep
+  const bannerColor = nonCompleteStep.groupColor
+  const groupLabel = nonCompleteStep.groupLabel
+  const groupNum = nonCompleteStep.groupNum
+  const totalGroups = nonCompleteStep.totalGroups
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', height: '100%', backgroundColor: '#111214', color: '#fff', position: 'relative' }}>

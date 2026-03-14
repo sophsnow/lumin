@@ -137,7 +137,7 @@ function ProgramDetailView({ onBack }: { onBack: () => void }) {
               <p style={{ margin: 0, fontSize: '11px', fontWeight: 700, color: '#4b5563', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{phase.label}</p>
             </div>
             <div style={{ backgroundColor: '#1c1e21', margin: '0 20px 12px', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.04)' }}>
-              {phase.weeks.map((week, i) => (
+              {phase.weeks.map((week) => (
                 <WeekRow key={week} week={week} isCurrent={week === CURRENT_WEEK} />
               ))}
             </div>

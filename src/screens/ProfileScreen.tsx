@@ -141,8 +141,6 @@ type StatKey = keyof typeof statsData
 
 function StatDetailFlyout({ statKey, onClose }: { statKey: StatKey; onClose: () => void }) {
   const stat = statsData[statKey]
-  const sheetRef = useState(null)[0]
-
   return (
     <>
       <div onClick={onClose} style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.6)', zIndex: 20, animation: 'fadeIn 0.2s ease' }} />

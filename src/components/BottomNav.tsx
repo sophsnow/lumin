@@ -1,3 +1,5 @@
+import type React from 'react'
+
 type Tab = 'home' | 'programs' | 'community' | 'profile'
 
 interface BottomNavProps {
@@ -54,11 +56,11 @@ function ProfileIcon({ active }: { active: boolean }) {
 }
 
 export default function BottomNav({ activeTab = 'home', onTabChange }: BottomNavProps) {
-  const tabs = [
-    { id: 'home' as Tab, label: 'Home', icon: <HomeIcon active={activeTab === 'home'} /> },
-    { id: 'programs' as Tab, label: 'My Programs', icon: <ProgramsIcon active={activeTab === 'programs'} /> },
-    { id: 'community' as Tab, label: 'Community', icon: <CommunityIcon active={activeTab === 'community'} /> },
-    { id: 'profile' as Tab, label: 'Profile', icon: <ProfileIcon active={activeTab === 'profile'} /> },
+  const tabs: { id: Tab; label: string; icon: React.ReactNode; badge?: boolean }[] = [
+    { id: 'home', label: 'Home', icon: <HomeIcon active={activeTab === 'home'} /> },
+    { id: 'programs', label: 'My Programs', icon: <ProgramsIcon active={activeTab === 'programs'} /> },
+    { id: 'community', label: 'Community', icon: <CommunityIcon active={activeTab === 'community'} /> },
+    { id: 'profile', label: 'Profile', icon: <ProfileIcon active={activeTab === 'profile'} /> },
   ]
 
 
